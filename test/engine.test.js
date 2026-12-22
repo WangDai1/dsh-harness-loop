@@ -159,15 +159,15 @@ test('turn/end triggers reflection, stores lessons, auto-applies prompt lessons 
   assert.ok(loop.store.list().every((l) => l.confidence > 0.8));
 });
 
-test('plugin registers harness_loop tool, dynamic prompt section, and runtime skills', async (t) => {
+test('plugin registers dsh-harness2 tool, dynamic prompt section, and runtime skills', async (t) => {
   const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'harness-loop-'));
   t.after(() => fs.rm(dataDir, { recursive: true, force: true }));
   const host = makeHost();
   installPlugin(host.ctx, { dataDir, reflection: { cooldownMs: 0 }, probe: { enabled: false }, autoApply: { skills: true } });
-  assert.ok(host.tools.has('harness_loop'));
+  assert.ok(host.tools.has('dsh-harness2'));
   assert.equal(host.sections.length, 1);
 
-  const tool = host.tools.get('harness_loop');
+  const tool = host.tools.get('dsh-harness2');
   host.listeners.get('session/event')(host.session, { seq: 9, type: 'user/message' });
   const result = await tool.execute({ action: 'reflect', force: true }, { agent: { id: 'session-test' } });
   assert.equal(result.status, 'succeeded');
