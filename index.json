@@ -20,10 +20,10 @@
   },
   "plugins": [
     {
-      "name": "dsh-harness-loop",
+      "name": "dsh-harness2",
       "title": {
-        "en": "Harness Loop",
-        "zh": "Harness Loop 自我进化"
+        "en": "Harness²",
+        "zh": "Harness² 自我进化"
       },
       "description": {
         "en": "Reflect on completed DSH sessions, compare prompt and skill candidates with model-only Propose–Probe–Compose, and inject accepted lessons into later sessions. Adds model requests; does not replay shell or desktop actions.",
@@ -31,9 +31,9 @@
       },
       "icon": "icon.svg",
       "author": "WangDai1",
-      "homepage": "https://github.com/WangDai1/dsh-harness-loop#readme",
+      "homepage": "https://github.com/WangDai1/dsh-harness2#readme",
       "repository": {
-        "url": "https://github.com/WangDai1/dsh-harness-loop"
+        "url": "https://github.com/WangDai1/dsh-harness2"
       },
       "metadata": {
         "category": "agent",
@@ -49,12 +49,12 @@
       },
       "versions": [
         {
-          "version": "0.2.0",
-          "publishTimestamp": 1797902801,
+          "version": "0.3.0",
+          "publishTimestamp": 1797902950,
           "source": {
             "type": "git",
-            "url": "https://github.com/WangDai1/dsh-harness-loop",
-            "commit": "f23a77e2d9c77dd39c0dda4bd9627ad5b0ea4915"
+            "url": "https://github.com/WangDai1/dsh-harness2",
+            "commit": "3e0f0f5332139cbb2b73d8766512cb4f6c668413"
           },
           "engines": {
             "dsh": ">=0.3.0-rc.4"
