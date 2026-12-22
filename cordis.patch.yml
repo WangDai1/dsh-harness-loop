@@ -1,4 +1,4 @@
 - insert:
-    - id: dsh-harness-loop
-      name: 'dsh-harness-loop'
+    - id: dsh-harness2
+      name: 'dsh-harness2'
       config: {}
