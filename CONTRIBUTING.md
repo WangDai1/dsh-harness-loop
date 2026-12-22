@@ -1,6 +1,6 @@
 # Contributing
 
-感谢贡献 dsh-harness-loop。
+感谢贡献 dsh-harness2。
 
 ## 提交变更
 

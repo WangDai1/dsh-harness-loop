@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 - 2026-12-22
+
+- 包名、仓库与插件条目由 `dsh-harness-loop` 更名为 `dsh-harness2`。
+- 管理工具由 `harness_loop` 更名为 `dsh-harness2`；动态 prompt section 更名为 `harness2-lessons`。
+- 经验数据目录保持 `%DSH_PROFILE_DIR%/harness-loop` 或 `~/.dsh-harness-loop` 不变，升级不会丢失既有经验。
+- 自定义插件索引改为发布 `dsh-harness2` 0.3.0，并指向新的 Git 提交。
+
 ## 0.2.0 - 2026-12-22
 
 - 基于真实 DSH 会话事件实现自动反思与跨任务经验库。

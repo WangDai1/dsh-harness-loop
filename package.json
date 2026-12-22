@@ -1,18 +1,18 @@
 {
-  "name": "dsh-harness-loop",
-  "version": "0.2.0",
+  "name": "dsh-harness2",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Harness²-style self-improvement for DeepSeek Harness: reflect, Propose–Probe–Compose, and re-inject evidence-backed lessons into future prompts and skills.",
   "author": "WangDai1",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/WangDai1/dsh-harness-loop.git"
+    "url": "git+https://github.com/WangDai1/dsh-harness2.git"
   },
   "bugs": {
-    "url": "https://github.com/WangDai1/dsh-harness-loop/issues"
+    "url": "https://github.com/WangDai1/dsh-harness2/issues"
   },
-  "homepage": "https://github.com/WangDai1/dsh-harness-loop#readme",
+  "homepage": "https://github.com/WangDai1/dsh-harness2#readme",
   "keywords": [
     "deepseek-harness",
     "dsh-plugin",
