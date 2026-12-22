@@ -1,0 +1,11 @@
+node_modules/
+coverage/
+dist/
+.out/
+*.log
+*.tgz
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
