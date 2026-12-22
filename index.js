@@ -26,7 +26,7 @@ function summarizeLesson(lesson) {
 }
 
 /**
- * dsh-harness-loop — a Harness²-style reflect → learn → apply loop for DSH.
+ * dsh-harness2 — a Harness²-style reflect → learn → apply loop for DSH.
  * Host plugin: session/event → reflection (ctx.llm) → lesson store →
  * systemPrompt section (+ optional runtime skill registration) → review tool.
  */
@@ -34,7 +34,7 @@ export function apply(ctx, config = {}) {
   const loop = new HarnessLoop(ctx, config);
 
   ctx.systemPrompt.section({
-    name: 'harness-loop-lessons',
+    name: 'harness2-lessons',
     order: 60,
     text: (assembleContext) => loop.promptText(assembleContext),
   });
@@ -42,7 +42,7 @@ export function apply(ctx, config = {}) {
   ctx.on('session/event', (session, event) => loop.handleEvent(session, event));
 
   ctx.tools.register({
-    name: 'harness_loop',
+    name: 'dsh-harness2',
     description:
       'Review and steer the harness self-improvement loop: reflect on the current session, run model-only Propose–Probe–Compose checks, list/read learned lessons, apply or reject proposed improvements, and inspect loop status.',
     parameters: {
