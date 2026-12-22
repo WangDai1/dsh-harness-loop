@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "title": {
+    "en": "WangDai1 DSH plugins",
+    "zh": "WangDai1 的 DSH 插件"
+  },
+  "description": {
+    "en": "Community plugins for DeepSeek Harness, with commit-pinned Git installation sources.",
+    "zh": "面向 DeepSeek Harness 的社区插件，使用固定 Git 提交作为安装来源。"
+  },
+  "metadata": {
+    "categories": {
+      "agent": {
+        "title": {
+          "en": "Agent workflows",
+          "zh": "智能体工作流"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-harness-loop",
+      "title": {
+        "en": "Harness Loop",
+        "zh": "Harness Loop 自我进化"
+      },
+      "description": {
+        "en": "Reflect on completed DSH sessions, compare prompt and skill candidates with model-only Propose–Probe–Compose, and inject accepted lessons into later sessions. Adds model requests; does not replay shell or desktop actions.",
+        "zh": "反思已完成的 DSH 会话，用纯模型 Propose–Probe–Compose 比较提示词和技能候选，并把采用的经验注入后续会话。会增加模型请求，不重放 Shell 或桌面操作。"
+      },
+      "icon": "icon.svg",
+      "author": "WangDai1",
+      "homepage": "https://github.com/WangDai1/dsh-harness-loop#readme",
+      "repository": {
+        "url": "https://github.com/WangDai1/dsh-harness-loop"
+      },
+      "metadata": {
+        "category": "agent",
+        "keywords": [
+          "deepseek-harness",
+          "dsh-plugin",
+          "agent",
+          "self-improvement",
+          "harness2",
+          "reflection",
+          "propose-probe-compose"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1797902801,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/WangDai1/dsh-harness-loop",
+            "commit": "f23a77e2d9c77dd39c0dda4bd9627ad5b0ea4915"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.4"
+          }
+        }
+      ]
+    }
+  ]
+}
