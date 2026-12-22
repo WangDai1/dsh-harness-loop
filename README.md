@@ -48,6 +48,16 @@ plugin_manager install_bundle → target: /path/to/dsh-harness-loop
 
 或用 CLI 安装任意等价目录/打包后的 `.tgz`。安装后在「插件」列表可见 **Harness Loop**。
 
+## DSH 插件市场
+
+本仓库同时发布 format 1 自定义插件索引。启用 DSH 的 **Custom plugin indexes** 后，在「插件 → Discover」中添加：
+
+```text
+https://raw.githubusercontent.com/WangDai1/dsh-harness-loop/main/index.json
+```
+
+即可浏览并安装 **Harness Loop**。市场条目使用固定 Git 提交作为安装源，不会随 `main` 分支自动变更；索引格式见 [index.json](index.json)。
+
 ## 快速使用
 
 正常进行任务即可；有效回合结束后插件会自动反思。也可以在会话中要求：
