@@ -1,7 +1,7 @@
 # Harness² → DeepSeek Harness 适配设计
 
 > 源项目：`google-research/harness2`（Harness²，让 agent harness 在使用中自我改进的研究原型）。
-> 目标：在 DeepSeek Harness（DSH）里交付一个**可安装、可验证**的 Harness² 风格闭环插件 `dsh-harness-loop`。
+> 目标：在 DeepSeek Harness（DSH）里交付一个**可安装、可验证**的 Harness² 风格闭环插件 `dsh-harness2`（0.3.0 起由此前的 `dsh-harness-loop` 更名）。
 > 本文记录机制映射、取舍、以及哪些部分已验证 / 未验证。
 
 ## 1. Harness² 的核心机制（源码提炼）
@@ -26,7 +26,7 @@ Harness² 的关键思想不是"让模型自己改代码"，而是**短反馈环
 | 模型选择 | `session.requestContext()` → `ctx.agentDefaultModel.currentSelection()` | 跟随会话当前模型，避免另配一套凭据 |
 | 改进注入（提示词/协作/工具指导） | `ctx.systemPrompt.section({name, order:number, text:(assembleCtx)=>string})` | 文本在每次装配时求值；DSH 负责 in-history 更新 |
 | 改进注入（技能） | `ctx.skills.register(SkillRegistration)` | `{name, description, whenToUse, content, source:'runtime', provider}`，返回 disposer |
-| 人机控制面 | `ctx.tools.register(ToolDefinition)` | 单个 `harness_loop` 工具：status/reflect/list/read/apply/deactivate/reject |
+| 人机控制面 | `ctx.tools.register(ToolDefinition)` | 单个 `dsh-harness2` 工具：status/reflect/list/read/apply/deactivate/reject |
 | 经验持久化 | profile 目录下 JSON 文件（本插件自管） | 见 §4 的取舍说明 |
 
 ## 3. 生命周期设计
@@ -49,7 +49,7 @@ Propose → Probe → Compose（无工具模型级探针）
 Lesson 落盘（candidate）＋ 证据（sessionId/turn/seq/摘录）
    ├─ prompt / collaboration / tool-guidance：composer adopt 且置信度 ≥ 0.6 自动 active
    │     → 下一次 prompt 装配即生效（动态 section）
-   └─ skill：默认保持 candidate，需 `harness_loop apply` 才注册为运行时技能
+    └─ skill：默认保持 candidate，需 `dsh-harness2 apply` 才注册为运行时技能
    ▼
 下一会话/下一步：section 注入 active lessons + 本会话待审候选提示
 ```
@@ -68,8 +68,8 @@ Lesson 落盘（candidate）＋ 证据（sessionId/turn/seq/摘录）
 
 ## 5. 交付物
 
-- `dsh-harness-loop/`：可安装 bundle（`package.json` + `dsh.bundle.patch` + `cordis.patch.yml` + Host `index.js` + `lib/*` + 中英文 locale + 图标 + 详情文档）。
-- `dsh-harness-loop/test/`：`node:test` 单元测试与 mock-host 端到端测试（模拟事件流 + 假 LLM，验证整条闭环）。
+- `dsh-harness2/`：可安装 bundle（`package.json` + `dsh.bundle.patch` + `cordis.patch.yml` + Host `index.js` + `lib/*` + 中英文 locale + 图标 + 详情文档）。
+- `dsh-harness2/test/`：`node:test` 单元测试与 mock-host 端到端测试（模拟事件流 + 假 LLM，验证整条闭环）。
 - 本文档。
 
 ## 6. 实测记录与边界（2026-12-22）
@@ -80,3 +80,10 @@ Lesson 落盘（candidate）＋ 证据（sessionId/turn/seq/摘录）
 - 真实隔离会话先验证不存在 lesson 的负路径，随后执行 `reflect force=true`：一次 manual run 成功，产生 1 个 skill 候选；无工具 baseline/candidate 与 composer 均真实执行，`probe.status=succeeded`，decision `adopt=true, confidence=0.98`。组合后的技能保持 candidate/pending（因为 `autoApply.skills=false`），未被误自动注册；manual run 和 baseline/candidate 输出摘录、decision 均已写入本机 `runs.json`。
 - 早前真实手动 run `run_4abb95a0bbc2` 也成功；此前自动 run 已产生并注入 2 条 active lessons。模型限定 temperature 导致的失败已通过默认省略该参数修复。
 - 边界：探针是**无工具的模型级行为对照**，没有 ground truth，也不会重放真实工具结果；它不等同于 Harness² 在完整 executor / 专业 benchmark 中的实测。技能仍须人工或 agent 评审；其他插件工具 schema、硬 guardrails、可执行脚本/插件不会被本插件自动改写。
+
+## 7. 更名记录（0.3.0）
+
+- 包名、bundle id、GitHub 仓库与插件索引条目：`dsh-harness-loop` → `dsh-harness2`。
+- 工具名：`harness_loop` → `dsh-harness2`（连字符在 DSH 工具名中合法，现有 `mcp__magpie-image__generate_image` 等工具即含连字符）。
+- 动态 prompt section：`harness-loop-lessons` → `harness2-lessons`；运行时技能的 `provider` 同步改为 `dsh-harness2`。
+- 数据目录不变：`%DSH_PROFILE_DIR%/harness-loop` 或 `~/.dsh-harness-loop`，既有 `lessons.json` / `runs.json` / `cursors.json` 继续生效。
