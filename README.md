@@ -1,6 +1,6 @@
-# dsh-harness-loop
+# dsh-harness2
 
-[![Tests](https://github.com/WangDai1/dsh-harness-loop/actions/workflows/test.yml/badge.svg)](https://github.com/WangDai1/dsh-harness-loop/actions/workflows/test.yml)
+[![Tests](https://github.com/WangDai1/dsh-harness2/actions/workflows/test.yml/badge.svg)](https://github.com/WangDai1/dsh-harness2/actions/workflows/test.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 把 [google-research/harness2](https://github.com/google-research/harness2) 的核心思想——**单个 harness 从自身真实会话轨迹中反思、学习、积累可复用知识**——移植为 DeepSeek Harness（DSH）原生 Host 插件。
@@ -29,7 +29,7 @@
        · 文本经验：探针采纳且双方置信度达标(≥0.6)才自动进入后续 system prompt
        · 技能经验：候选态，经评审后注册为运行时技能(默认不自动)
    → 下一轮会话注入(systemPrompt.section 动态段，含候选改进提示)
-   → harness_loop 工具：模型或人可 status/reflect/list/read/apply/deactivate/reject
+   → dsh-harness2 工具：模型或人可 status/reflect/list/read/apply/deactivate/reject
 ```
 
 ## 安装
@@ -37,35 +37,35 @@
 先克隆仓库：
 
 ```bash
-git clone https://github.com/WangDai1/dsh-harness-loop.git
+git clone https://github.com/WangDai1/dsh-harness2.git
 ```
 
 再在 DSH 会话中（需要管理员权限）：
 
 ```
-plugin_manager install_bundle → target: /path/to/dsh-harness-loop
+plugin_manager install_bundle → target: /path/to/dsh-harness2
 ```
 
-或用 CLI 安装任意等价目录/打包后的 `.tgz`。安装后在「插件」列表可见 **Harness Loop**。
+或用 CLI 安装任意等价目录/打包后的 `.tgz`。安装后在「插件」列表可见 **Harness²**。
 
 ## DSH 插件市场
 
 本仓库同时发布 format 1 自定义插件索引。启用 DSH 的 **Custom plugin indexes** 后，在「插件 → Discover」中添加：
 
 ```text
-https://raw.githubusercontent.com/WangDai1/dsh-harness-loop/main/index.json
+https://raw.githubusercontent.com/WangDai1/dsh-harness2/main/index.json
 ```
 
-即可浏览并安装 **Harness Loop**。市场条目使用固定 Git 提交作为安装源，不会随 `main` 分支自动变更；索引格式见 [index.json](index.json)。
+即可浏览并安装 **Harness²**。市场条目使用固定 Git 提交作为安装源，不会随 `main` 分支自动变更；索引格式见 [index.json](index.json)。
 
 ## 快速使用
 
 正常进行任务即可；有效回合结束后插件会自动反思。也可以在会话中要求：
 
 ```text
-调用 harness_loop，action=status
-调用 harness_loop，action=reflect，force=true
-调用 harness_loop，action=list，status=candidate
+调用 dsh-harness2，action=status
+调用 dsh-harness2，action=reflect，force=true
+调用 dsh-harness2，action=list，status=candidate
 ```
 
 `apply` 会激活指定 lesson；`deactivate` 会停用；`reject` 会拒绝。技能候选默认必须显式 `apply` 后才会注册。
@@ -76,6 +76,7 @@ https://raw.githubusercontent.com/WangDai1/dsh-harness-loop/main/index.json
 config:
   enabled: true
   # dataDir: 默认 %DSH_PROFILE_DIR%/harness-loop，未设置时为 ~/.dsh-harness-loop
+  #          （目录名沿用旧称以保持数据兼容，重命名为 dsh-harness2 后经验不丢失）
   reflection:
     enabled: true
     minEvents: 6            # 轨迹太短不反思
@@ -115,7 +116,7 @@ config:
 
 ## 自我评审通道
 
-反思产生、但未达自动应用阈值的提案会进入会话的 pending 集合，并作为「候选改进」注入下一条 system prompt。模型可调用 `harness_loop` 工具查看证据并 apply/reject；你也可以直接让它「反思一下当前会话」（`action=reflect`）。
+反思产生、但未达自动应用阈值的提案会进入会话的 pending 集合，并作为「候选改进」注入下一条 system prompt。模型可调用 `dsh-harness2` 工具查看证据并 apply/reject；你也可以直接让它「反思一下当前会话」（`action=reflect`）。
 
 ## 开发验证
 
